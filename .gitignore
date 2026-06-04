@@ -1,0 +1,12 @@
+.DS_Store
+._*
+.env
+node_modules/
+*.log
+2026-*/
+
+mysql-data/
+mysql-run/
+science-kg-smoke.png
+science_kg_dump.sql
+science_kg_dump.sql.gz

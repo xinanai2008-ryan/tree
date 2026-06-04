@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>全球科学知识树</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="topbar">
+        <div>
+          <h1>全球科学知识树</h1>
+          <p id="metaLine">连接 MySQL 科学知识图谱中...</p>
+        </div>
+        <div class="searchbar">
+          <input id="searchInput" placeholder="搜索知识点，例如 graph neural network">
+          <button id="searchButton">搜索</button>
+        </div>
+      </section>
+
+      <section class="stats" id="stats"></section>
+
+      <section class="workspace">
+        <aside class="panel tree-panel">
+          <div class="panel-title">
+            <h2>科学树</h2>
+            <button id="reloadTree">根节点</button>
+          </div>
+          <div id="tree" class="tree"></div>
+        </aside>
+
+        <section class="panel detail-panel">
+          <div class="panel-title">
+            <h2>节点详情</h2>
+            <span id="selectedNodeHint">点击左侧节点查看</span>
+          </div>
+          <div id="detail" class="detail-empty">选择一个知识点后，会显示它的层级、前沿分数、子节点、关系和证据来源。</div>
+        </section>
+
+        <aside class="panel idea-panel">
+          <div class="panel-title">
+            <h2>doit</h2>
+          </div>
+          <textarea id="ideaInput" placeholder="输入一个科学或技术构想，例如：用图神经网络设计新型固态电池材料"></textarea>
+          <button id="doitButton" class="primary">建立知识图谱树</button>
+          <div id="ideaResult" class="idea-result"></div>
+        </aside>
+      </section>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>

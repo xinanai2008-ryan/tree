@@ -1,0 +1,23 @@
+[Unit]
+Description=Global Science Knowledge Tree
+After=network.target mariadb.service mysql.service
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/tree
+Environment=PORT=8787
+Environment=BASE_PATH=/tree
+Environment=MYSQL_BIN=/usr/bin/mysql
+Environment=SCIENCE_KG_MYSQL_HOST=127.0.0.1
+Environment=SCIENCE_KG_MYSQL_PORT=13306
+Environment=SCIENCE_KG_MYSQL_SOCKET=
+Environment=SCIENCE_KG_MYSQL_USER=root
+Environment=SCIENCE_KG_MYSQL_PASSWORD=
+Environment=SCIENCE_KG_MYSQL_DATABASE=science_kg
+EnvironmentFile=-/etc/tree.env
+ExecStart=/usr/bin/node /opt/tree/science-kg-app/server.mjs
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
